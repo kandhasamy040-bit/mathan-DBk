@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathan &amp; DB — Men's &amp; Boys' Fashion, Direct from Karur</title>
+<meta name="description" content="Mathan & DB — online shirts, t-shirts, trousers, pants and shoes for men and boys. Manufactured in Karur, Tamil Nadu. Low prices, unique designs, Cash on Delivery.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231F3B5C'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='bold' font-size='26' fill='%23E38B29' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#24211C;
+    --ink-soft:#5B564C;
+    --denim:#1F3B5C;
+    --denim-dark:#152A42;
+    --denim-tint:#DCE6F0;
+    --marigold:#E38B29;
+    --marigold-dark:#B9691A;
+    --marigold-tint:#FBE7C6;
+    --green:#4B7A5E;
+    --green-tint:#DCEAE1;
+    --sand:#8A5A2B;
+    --sand-tint:#F0DFCB;
+    --slate-tint:#E7E3DC;
+    --cotton:#F3F2ED;
+    --card:#FFFFFF;
+    --line:#E1DCCF;
+    --radius:14px;
+    --shadow:0 6px 20px rgba(31,59,92,0.08);
+    --shadow-lg:0 16px 40px rgba(31,59,92,0.16);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cotton);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(31,59,92,0.025) 0px, rgba(31,59,92,0.025) 1px, transparent 1px, transparent 26px),
+      repeating-linear-gradient(90deg, rgba(31,59,92,0.025) 0px, rgba(31,59,92,0.025) 1px, transparent 1px, transparent 26px);
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;}
+  ul{margin:0;padding:0;list-style:none;}
+  h1,h2,h3{margin:0;font-family:'Bebas Neue',sans-serif;letter-spacing:0.5px;line-height:1.05;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--marigold-dark);
+  }
+  .stitch{
+    border:none;
+    border-top:2px dashed var(--line);
+  }
+  :focus-visible{outline:3px solid var(--marigold);outline-offset:2px;}
+
+  /* ---------- Announcement bar ---------- */
+  .announce{
+    background:var(--denim-dark);
+    color:#F4EFE3;
+    font-size:13px;
+    font-family:'JetBrains Mono',monospace;
+    padding:8px 0;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .announce .wrap{display:flex;gap:36px;justify-content:center;flex-wrap:wrap;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(243,242,237,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;gap:16px;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-mark{
+    width:42px;height:42px;border-radius:9px;
+    background:var(--denim);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--marigold);font-family:'Bebas Neue',sans-serif;font-size:22px;
+    flex-shrink:0;
+  }
+  .brand-name{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;color:var(--denim);}
+  .brand-name span{color:var(--marigold-dark);}
+  .brand-sub{font-size:10.5px;font-family:'JetBrains Mono',monospace;color:var(--ink-soft);letter-spacing:1px;text-transform:uppercase;margin-top:-2px;}
+
+  .nav-links{display:flex;gap:26px;align-items:center;}
+  .nav-links a{
+    font-size:14.5px;font-weight:600;color:var(--ink);
+    position:relative;padding:6px 2px;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:0;height:2px;width:0;
+    background:var(--marigold);transition:width .2s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+
+  .nav-actions{display:flex;align-items:center;gap:10px;}
+  .icon-btn{
+    width:40px;height:40px;border-radius:10px;border:1px solid var(--line);
+    background:var(--card);display:flex;align-items:center;justify-content:center;
+    position:relative;color:var(--denim);
+  }
+  .icon-btn:hover{border-color:var(--denim);}
+  .cart-count{
+    position:absolute;top:-6px;right:-6px;
+    background:var(--marigold);color:#fff;font-size:10.5px;font-weight:800;
+    min-width:18px;height:18px;border-radius:20px;display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;padding:0 3px;
+  }
+  .menu-toggle{display:none;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:64px 24px 40px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;
+  }
+  .hero h1{font-size:clamp(40px,6vw,68px);color:var(--denim);}
+  .hero h1 .accent{color:var(--marigold);}
+  .hero p{font-size:17px;color:var(--ink-soft);max-width:480px;margin:18px 0 28px;line-height:1.6;}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;border-radius:10px;font-weight:700;font-size:15px;
+    border:2px solid transparent;transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--marigold);color:#fff;box-shadow:0 8px 18px rgba(227,139,41,0.35);}
+  .btn-primary:hover{box-shadow:0 10px 22px rgba(227,139,41,0.45);}
+  .btn-outline{background:transparent;border-color:var(--denim);color:var(--denim);}
+  .btn-outline:hover{background:var(--denim);color:#fff;}
+  .btn-green{background:#25D366;color:#fff;}
+
+  .hero-badges{display:flex;gap:22px;margin-top:34px;flex-wrap:wrap;}
+  .hero-badge{font-size:12.5px;color:var(--ink-soft);display:flex;align-items:center;gap:7px;font-weight:600;}
+  .hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green);}
+
+  .hero-art{position:relative;}
+  .tag-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:26px;
+    box-shadow:var(--shadow-lg);
+    position:relative;
+  }
+  .tag-hole{
+    position:absolute;top:16px;left:50%;transform:translateX(-50%);
+    width:16px;height:16px;border-radius:50%;
+    background:var(--cotton);border:2px dashed var(--line);
+  }
+  .tag-card .price-big{font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--denim);margin-top:10px;}
+  .tag-card .price-big span{font-size:22px;color:var(--marigold-dark);vertical-align:top;}
+
+  /* ---------- Trust strip ---------- */
+  .trust{
+    background:var(--denim);
+    color:#F4EFE3;
+    padding:26px 24px;
+  }
+  .trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;}
+  .trust-item{display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .trust-item svg{width:26px;height:26px;color:var(--marigold);}
+  .trust-item span{font-size:13px;font-weight:600;}
+
+  /* ---------- Section shell ---------- */
+  section{padding:72px 24px;}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 44px;}
+  .sec-head h2{font-size:clamp(30px,4vw,44px);color:var(--denim);margin-top:8px;}
+  .sec-head p{color:var(--ink-soft);margin-top:10px;font-size:15.5px;}
+
+  /* ---------- Categories ---------- */
+  .cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
+  .cat-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 14px;text-align:center;transition:transform .18s ease, box-shadow .18s ease;
+    cursor:pointer;
+  }
+  .cat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+  .cat-swatch{
+    width:64px;height:64px;border-radius:50%;margin:0 auto 14px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cat-swatch svg{width:32px;height:32px;}
+  .cat-card h3{font-size:16px;font-family:'Inter',sans-serif;font-weight:700;color:var(--ink);letter-spacing:0;}
+  .cat-card p{font-size:12px;color:var(--ink-soft);margin-top:4px;font-family:'JetBrains Mono',monospace;}
+
+  /* ---------- Filters ---------- */
+  .filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:36px;}
+  .chip{
+    padding:9px 18px;border-radius:30px;border:1.5px solid var(--line);
+    background:var(--card);font-size:13.5px;font-weight:600;color:var(--ink-soft);
+  }
+  .chip.active{background:var(--denim);border-color:var(--denim);color:#fff;}
+  .chip:hover{border-color:var(--denim);}
+
+  /* ---------- Products ---------- */
+  .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .prod-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;position:relative;display:flex;flex-direction:column;
+    transition:box-shadow .2s ease, transform .2s ease;
+  }
+  .prod-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px);}
+  .prod-media{
+    position:relative;padding:30px 0;display:flex;align-items:center;justify-content:center;
+    border-bottom:2px dashed var(--line);
+  }
+  .prod-media svg{width:76px;height:76px;}
+  .prod-hole-l,.prod-hole-r{
+    position:absolute;bottom:-8px;width:16px;height:16px;border-radius:50%;background:var(--cotton);
+  }
+  .prod-hole-l{left:-8px;}
+  .prod-hole-r{right:-8px;}
+  .prod-badge{
+    position:absolute;top:10px;left:10px;background:var(--marigold);color:#fff;
+    font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:6px;
+    font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.5px;
+  }
+  .prod-audience{
+    position:absolute;top:10px;right:10px;background:var(--denim);color:#fff;
+    font-size:10px;font-weight:700;padding:4px 8px;border-radius:6px;
+  }
+  .prod-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1;}
+  .prod-cat{font-size:11px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px;}
+  .prod-name{font-size:16px;font-weight:700;color:var(--ink);line-height:1.3;}
+  .prod-price-row{display:flex;align-items:baseline;gap:8px;}
+  .prod-price{font-family:'JetBrains Mono',monospace;font-size:19px;font-weight:700;color:var(--denim);}
+  .prod-mrp{font-family:'JetBrains Mono',monospace;font-size:13px;color:#B0AA9C;text-decoration:line-through;}
+  .prod-off{font-size:11.5px;color:var(--green);font-weight:700;}
+  .prod-size{display:flex;align-items:center;gap:8px;margin-top:2px;}
+  .prod-size select{
+    flex:1;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);
+    font-size:13px;font-family:'Inter',sans-serif;color:var(--ink);background:#fff;
+  }
+  .add-btn{
+    margin-top:6px;width:100%;padding:11px;border-radius:9px;border:none;
+    background:var(--denim);color:#fff;font-weight:700;font-size:13.5px;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .add-btn:hover{background:var(--denim-dark);}
+  .add-btn svg{width:16px;height:16px;}
+
+  /* ---------- Story ---------- */
+  .story{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .story .wrap{display:grid;grid-template-columns:0.9fr 1.1fr;gap:52px;align-items:center;}
+  .loom{
+    aspect-ratio:1/1;border-radius:18px;background:var(--denim-tint);
+    display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+  }
+  .loom svg{width:70%;height:70%;}
+  .story h2{font-size:clamp(28px,4vw,40px);color:var(--denim);margin:10px 0 16px;}
+  .story p{color:var(--ink-soft);font-size:15.5px;line-height:1.75;margin-bottom:14px;}
+  .story-stats{display:flex;gap:34px;margin-top:22px;}
+  .stat b{display:block;font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--marigold-dark);}
+  .stat span{font-size:12.5px;color:var(--ink-soft);font-weight:600;}
+
+  /* ---------- Why us ---------- */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .why-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;}
+  .why-icon{
+    width:48px;height:48px;border-radius:12px;background:var(--marigold-tint);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  }
+  .why-icon svg{width:24px;height:24px;color:var(--marigold-dark);}
+  .why-card h3{font-family:'Inter',sans-serif;font-size:16.5px;font-weight:700;margin-bottom:8px;}
+  .why-card p{font-size:14px;color:var(--ink-soft);line-height:1.6;}
+
+  /* ---------- Testimonials ---------- */
+  .testi{background:var(--denim);}
+  .testi .sec-head h2, .testi .sec-head .eyebrow{color:#F4EFE3;}
+  .testi .sec-head p{color:#C7D3E0;}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .testi-card{background:var(--denim-dark);border-radius:var(--radius);padding:22px;color:#F4EFE3;}
+  .testi-stars{color:var(--marigold);font-size:14px;margin-bottom:10px;letter-spacing:2px;}
+  .testi-card p{font-size:14.5px;line-height:1.65;color:#DCE4EE;}
+  .testi-who{margin-top:14px;font-size:13px;font-weight:700;color:#fff;}
+  .testi-loc{font-size:12px;color:#9FB0C2;font-family:'JetBrains Mono',monospace;}
+
+  /* ---------- CTA / contact ---------- */
+  .cta-section{text-align:center;}
+  .cta-box{
+    background:var(--marigold-tint);border-radius:20px;padding:52px 24px;
+    max-width:820px;margin:0 auto;position:relative;
+  }
+  .cta-box h2{color:var(--denim);font-size:clamp(28px,4vw,38px);}
+  .cta-box p{color:var(--ink-soft);margin:12px 0 26px;font-size:15px;}
+  .cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--denim-dark);color:#C7D3E0;padding:56px 24px 24px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px;}
+  .foot-brand .brand-name{color:#fff;}
+  .foot-brand p{font-size:13.5px;color:#9FB0C2;margin-top:12px;line-height:1.7;}
+  footer h4{font-size:13px;text-transform:uppercase;letter-spacing:1.5px;color:#fff;margin-bottom:16px;font-family:'JetBrains Mono',monospace;}
+  footer ul li{margin-bottom:10px;font-size:13.5px;}
+  footer ul li a:hover{color:var(--marigold);}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,0.1);margin-top:40px;padding-top:20px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12.5px;color:#8296AB;
+  }
+  .pay-icons{display:flex;gap:8px;}
+  .pay-icons span{
+    border:1px solid rgba(255,255,255,0.15);padding:4px 9px;border-radius:6px;font-size:11px;font-family:'JetBrains Mono',monospace;
+  }
+
+  /* ---------- Cart drawer ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(20,26,33,0.5);z-index:90;
+    opacity:0;pointer-events:none;transition:opacity .25s ease;
+  }
+  .overlay.open{opacity:1;pointer-events:auto;}
+  .drawer{
+    position:fixed;top:0;right:0;height:100%;width:400px;max-width:92vw;
+    background:var(--cotton);z-index:100;box-shadow:-10px 0 30px rgba(0,0,0,0.2);
+    transform:translateX(100%);transition:transform .3s ease;
+    display:flex;flex-direction:column;
+  }
+  .drawer.open{transform:translateX(0);}
+  .drawer-head{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:var(--card);}
+  .drawer-head h3{font-family:'Inter',sans-serif;font-size:17px;font-weight:800;}
+  .drawer-close{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;}
+  .drawer-items{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:14px;}
+  .cart-item{
+    display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;
+  }
+  .cart-item-media{width:56px;height:56px;border-radius:8px;background:var(--slate-tint);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .cart-item-media svg{width:30px;height:30px;}
+  .cart-item-info{flex:1;min-width:0;}
+  .cart-item-info b{font-size:13.5px;font-weight:700;display:block;}
+  .cart-item-meta{font-size:11.5px;color:var(--ink-soft);margin-top:2px;font-family:'JetBrains Mono',monospace;}
+  .cart-item-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px;}
+  .qty-box{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:2px 4px;background:#fff;}
+  .qty-box button{width:22px;height:22px;border:none;background:transparent;font-weight:800;color:var(--denim);}
+  .qty-box span{font-size:13px;font-family:'JetBrains Mono',monospace;min-width:16px;text-align:center;}
+  .remove-btn{font-size:11.5px;color:#B23B3B;font-weight:700;background:none;border:none;}
+  .cart-item-price{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13.5px;color:var(--denim);}
+  .drawer-empty{padding:40px 20px;text-align:center;color:var(--ink-soft);font-size:14px;}
+  .drawer-foot{padding:18px 22px;border-top:1px solid var(--line);background:var(--card);}
+  .drawer-total{display:flex;justify-content:space-between;font-size:15px;font-weight:800;margin-bottom:14px;font-family:'JetBrains Mono',monospace;}
+  .drawer-note{font-size:11.5px;color:var(--ink-soft);margin-top:10px;text-align:center;}
+
+  /* ---------- Toast ---------- */
+  .toast{
+    position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;font-size:13.5px;font-weight:600;
+    z-index:150;opacity:0;pointer-events:none;transition:all .25s ease;display:flex;align-items:center;gap:8px;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .toast svg{width:16px;height:16px;color:var(--green);}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-art{order:-1;max-width:320px;margin:0 auto;}
+    .cat-grid{grid-template-columns:repeat(3,1fr);}
+    .prod-grid{grid-template-columns:repeat(2,1fr);}
+    .story .wrap{grid-template-columns:1fr;}
+    .loom{max-width:320px;margin:0 auto;}
+    .why-grid, .testi-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .trust .wrap{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:720px){
+    .nav-links{
+      position:fixed;top:73px;left:0;right:0;background:var(--cotton);
+      flex-direction:column;padding:20px 24px;gap:4px;border-bottom:1px solid var(--line);
+      transform:translateY(-130%);transition:transform .25s ease;z-index:59;
+    }
+    .nav-links.open{transform:translateY(0);}
+    .nav-links a{padding:12px 0;border-bottom:1px solid var(--line);width:100%;}
+    .menu-toggle{display:flex;}
+    .cat-grid{grid-template-columns:repeat(2,1fr);}
+    .prod-grid{grid-template-columns:1fr 1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    .trust .wrap{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="announce">
+  <div class="wrap">
+    <span>🧵 DIRECT FROM KARUR MANUFACTURERS</span>
+    <span>🚚 SHIPPING ACROSS TAMIL NADU &amp; INDIA</span>
+    <span>💵 CASH ON DELIVERY AVAILABLE</span>
+  </div>
+</div>
+
+<header>
+  <nav class="nav wrap">
+    <a href="#top" class="brand">
+      <div class="brand-mark">M</div>
+      <div>
+        <div class="brand-name">Mathan <span>&amp;</span> DB</div>
+        <div class="brand-sub">Karur · Tamil Nadu</div>
+      </div>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <button class="icon-btn" id="cartBtn" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="padding-top:56px;">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Men's &amp; Boys' Fashion · Made in Karur</div>
+        <h1>Sharp Style.<br>Straight from the <span class="accent">Loom.</span></h1>
+        <p>Shirts, t-shirts, trousers, pants &amp; shoes for men and boys — woven and stitched in Karur, Tamil Nadu, and priced like a manufacturer, not a mall. Every price in ₹, every design one-of-a-kind.</p>
+        <div class="hero-cta">
+          <a href="#shop" class="btn btn-primary">
+            Shop the Collection
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#story" class="btn btn-outline">Our Karur Story</a>
+        </div>
+        <div class="hero-badges">
+          <div class="hero-badge"><span class="dot"></span> Men &amp; Boys sizes</div>
+          <div class="hero-badge"><span class="dot"></span> COD available</div>
+          <div class="hero-badge"><span class="dot"></span> Prices from ₹199</div>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="tag-card">
+          <div class="tag-hole"></div>
+          <div class="eyebrow" style="margin-top:10px;">Today's Best Tag</div>
+          <div class="price-big"><span>₹</span>299</div>
+          <div style="font-size:13px;color:var(--ink-soft);margin-top:2px;">Round Neck Cotton Tee · S–XXL</div>
+          <hr class="stitch" style="margin:18px 0;">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;">
+            <span>MADE IN</span><span>KARUR, TN</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;margin-top:6px;">
+            <span>FABRIC</span><span>100% COTTON</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="trust">
+    <div class="wrap">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+        <span>Prices from ₹199</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="7" width="15" height="13" rx="2"/><path d="M16 11h3l4 4v5h-7z"/><circle cx="6" cy="20.5" r="1.5"/><circle cx="18.5" cy="20.5" r="1.5"/></svg>
+        <span>Cash on Delivery</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Easy 7-Day Return</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
+        <span>Men &amp; Boys Sizes</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section id="categories">
+    <div class="sec-head">
+      <div class="eyebrow">Browse</div>
+      <h2>Shop by Category</h2>
+      <p>Five essentials, endless combinations — everything a man or boy needs in one wardrobe.</p>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="shop" style="padding-top:0;">
+    <div class="sec-head">
+      <div class="eyebrow">The Collection</div>
+      <h2>Unique Designs, Karur Prices</h2>
+      <p>No two prints repeated twice this season — small batches, straight from our own workshop.</p>
+    </div>
+
+    <div class="filters" id="filterBar"></div>
+    <div class="prod-grid" id="prodGrid"></div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story" id="story">
+    <div class="wrap">
+      <div class="loom">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="20" width="160" height="160" rx="10" stroke="#1F3B5C" stroke-width="3" fill="none"/>
+          <g stroke="#1F3B5C" stroke-width="2.5">
+            <line x1="20" y1="52" x2="180" y2="52"/>
+            <line x1="20" y1="84" x2="180" y2="84"/>
+            <line x1="20" y1="116" x2="180" y2="116"/>
+            <line x1="20" y1="148" x2="180" y2="148"/>
+          </g>
+          <g stroke="#E38B29" stroke-width="2.5">
+            <line x1="52" y1="20" x2="52" y2="180"/>
+            <line x1="84" y1="20" x2="84" y2="180"/>
+            <line x1="116" y1="20" x2="116" y2="180"/>
+            <line x1="148" y1="20" x2="148" y2="180"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="eyebrow">Our Story</div>
+        <h2>Karur weaves it. Mathan &amp; DB delivers it.</h2>
+        <p>Karur has stitched clothes for the world for decades — the workshops here have supplied home textiles and garments across the globe. Mathan &amp; DB was started by two friends from Karur who wanted the same quality reaching mills abroad to reach the men and boys of Tamil Nadu, without the showroom markup.</p>
+        <p>We cut, stitch and pack every order ourselves, keep the middleman out, and pass the saving straight to your price tag — in plain ₹, no hidden charges.</p>
+        <div class="story-stats">
+          <div class="stat"><b>100%</b><span>Direct from workshop</span></div>
+          <div class="stat"><b>₹199</b><span>Starting price</span></div>
+          <div class="stat"><b>7</b><span>Day easy returns</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section>
+    <div class="sec-head">
+      <div class="eyebrow">Why Mathan &amp; DB</div>
+      <h2>Built to be Easy</h2>
+      <p>Whether you're buying your first pair of school shoes or a work shirt, we keep it simple.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></div>
+        <h3>Genuinely Unique Prints</h3>
+        <p>Small production runs mean your shirt or tee won't be the tenth one you see on the street.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>Straightforward ₹ Pricing</h3>
+        <p>No fake discounts, no surprise fees at checkout. The price you see is the price you pay, in Indian Rupees.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z" opacity="0"/><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-8h6v8"/></svg></div>
+        <h3>Made for Every Home</h3>
+        <p>Order for both father and son in one basket — sizes and cuts for men and boys, side by side.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testi" id="reviews">
+    <div class="sec-head">
+      <div class="eyebrow">Karur, Erode, Chennai &amp; beyond</div>
+      <h2>What Customers Say</h2>
+      <p>Real orders from real Tamil Nadu households.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Ordered a shirt for my husband and a t-shirt for my son together — both fit perfectly and reached in 3 days. Price romba correct-a irundhuchu."</p>
+        <div class="testi-who">Kavitha R.</div>
+        <div class="testi-loc">Karur, TN</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Cargo pant quality super. Nobody else in my college wears the same print, feels genuinely different from the usual online stuff."</p>
+        <div class="testi-who">Arun S.</div>
+        <div class="testi-loc">Erode, TN</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"COD இருந்ததால் easy-ஆ order பண்ணேன். Shoes fit exact-a, and the price was lower than the shop near my house."</p>
+        <div class="testi-who">Dinesh Kumar</div>
+        <div class="testi-loc">Chennai, TN</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / CTA -->
+  <section class="cta-section" id="contact">
+    <div class="cta-box">
+      <div class="eyebrow">Get in touch</div>
+      <h2>Questions before you order?</h2>
+      <p>Message us on WhatsApp for sizing help, bulk/family orders, or delivery timing in your area.</p>
+      <div class="cta-actions">
+        <a href="https://wa.me/919999999999?text=Hi%20Mathan%20%26%20DB%2C%20I%20have%20a%20question%20about%20your%20products." target="_blank" rel="noopener" class="btn btn-green">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.6 6.3A8.9 8.9 0 0 0 12 4a8.9 8.9 0 0 0-7.7 13.4L3 21l3.7-1.2A8.9 8.9 0 0 0 12 21a8.9 8.9 0 0 0 8.9-8.9 8.9 8.9 0 0 0-3.3-5.8Zm-5.6 13a7.4 7.4 0 0 1-3.8-1l-.3-.2-2.3.7.7-2.2-.2-.3a7.4 7.4 0 1 1 13.7-4A7.4 7.4 0 0 1 12 19.3Zm4.1-5.5c-.2-.1-1.3-.7-1.5-.7s-.4-.1-.5.1-.5.7-.6.8-.2.2-.4.1a6 6 0 0 1-1.8-1.1 6.6 6.6 0 0 1-1.2-1.5c-.1-.2 0-.3.1-.4l.3-.4.2-.3v-.3c0-.1-.5-1.3-.7-1.7s-.4-.4-.5-.4h-.4a.9.9 0 0 0-.6.3 2.6 2.6 0 0 0-.8 1.9 4.5 4.5 0 0 0 1 2.4 10.3 10.3 0 0 0 3.9 3.5c.6.2 1 .4 1.4.5a3.3 3.3 0 0 0 1.5.1c.5-.1 1.3-.5 1.5-1s.2-.9.1-1c0-.1-.2-.2-.4-.3Z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <a href="tel:+919999999999" class="btn btn-outline">Call Us</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <div class="brand-name">Mathan &amp; DB</div>
+      <p>Men's &amp; boys' clothing and footwear, manufactured and shipped from Karur, Tamil Nadu. Fair prices, honest fabric.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#shop">Shirts</a></li>
+        <li><a href="#shop">T-Shirts</a></li>
+        <li><a href="#shop">Trousers</a></li>
+        <li><a href="#shop">Pants</a></li>
+        <li><a href="#shop">Shoes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#contact">WhatsApp Order</a></li>
+        <li><a href="#">Delivery Info</a></li>
+        <li><a href="#">Returns</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Visit / Contact</h4>
+      <ul>
+        <li>Mathan &amp; DB Textiles<br>Karur, Tamil Nadu, India</li>
+        <li>📞 +91 99999 99999</li>
+        <li>✉️ hello@mathandb.in</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span id="year"></span> Mathan &amp; DB. All rights reserved.</span>
+    <div class="pay-icons">
+      <span>COD</span><span>UPI</span><span>Cards</span><span>₹ INR only</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Your Cart</h3>
+    <button class="drawer-close" id="drawerClose" aria-label="Close cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot" id="drawerFoot" style="display:none;">
+    <div class="drawer-total"><span>Total</span><span id="drawerTotal">₹0</span></div>
+    <button class="btn btn-green" style="width:100%;justify-content:center;" id="checkoutBtn">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.6 6.3A8.9 8.9 0 0 0 12 4a8.9 8.9 0 0 0-7.7 13.4L3 21l3.7-1.2A8.9 8.9 0 0 0 12 21a8.9 8.9 0 0 0 8.9-8.9 8.9 8.9 0 0 0-3.3-5.8Z"/></svg>
+      Order via WhatsApp
+    </button>
+    <div class="drawer-note">Cash on Delivery &amp; UPI accepted. We'll confirm your order on WhatsApp.</div>
+  </div>
+</aside>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+  <span id="toastText">Added to cart</span>
+</div>
+
+<script>
+/* =========================================================
+   MATHAN & DB — configuration
+   Change WHATSAPP_NUMBER to your real business number
+   in international format, no + or spaces, e.g. 919876543210
+   ========================================================= */
+const WHATSAPP_NUMBER = "919999999999";
+
+/* ---------------- Icons (category line-art) ---------------- */
+const ICONS = {
+  shirt: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M35 12 L20 24 L28 34 L35 28 V88 H65 V28 L72 34 L80 24 L65 12 Q58 20 50 20 Q42 20 35 12Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><line x1="50" y1="28" x2="50" y2="88" stroke="currentColor" stroke-width="2" stroke-dasharray="3 4"/></svg>`,
+  tshirt: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M32 14 L12 26 L20 42 L32 35 V86 H68 V35 L80 42 L88 26 L68 14 Q60 24 50 24 Q40 24 32 14Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>`,
+  trouser: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M28 10 H72 L75 90 H60 L50 40 L40 90 H25 Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><line x1="50" y1="10" x2="50" y2="36" stroke="currentColor" stroke-width="2" stroke-dasharray="3 4"/><line x1="28" y1="24" x2="72" y2="24" stroke="currentColor" stroke-width="3"/></svg>`,
+  pant: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M28 10 H72 L75 90 H60 L50 40 L40 90 H25 Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><rect x="58" y="40" width="16" height="20" rx="2" stroke="currentColor" stroke-width="3"/><line x1="28" y1="24" x2="72" y2="24" stroke="currentColor" stroke-width="3"/></svg>`,
+  shoe: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 78 Q8 66 22 62 L40 56 L58 34 Q66 26 76 30 L86 36 Q92 40 92 50 V70 Q92 78 84 78 Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><line x1="20" y1="78" x2="92" y2="78" stroke="currentColor" stroke-width="4"/><path d="M44 52 L54 44 M52 58 L62 48" stroke="currentColor" stroke-width="3"/></svg>`
+};
+
+const CATEGORIES = [
+  {key:"shirt",   name:"Shirts",   tag:"Formal & Casual", tint:"denim-tint",  color:"var(--denim)"},
+  {key:"tshirt",  name:"T-Shirts", tag:"Everyday Comfort", tint:"marigold-tint", color:"var(--marigold-dark)"},
+  {key:"trouser", name:"Trousers", tag:"Work & Formal", tint:"green-tint", color:"var(--green)"},
+  {key:"pant",    name:"Pants",    tag:"Cargo & Track", tint:"sand-tint", color:"var(--sand)"},
+  {key:"shoe",    name:"Shoes",    tag:"Sport & Casual", tint:"slate-tint", color:"var(--ink)"}
+];
+
+/* ---------------- Product catalogue ---------------- */
+const PRODUCTS = [
+  {id:"SH01", name:"Karur Cotton Formal Shirt", cat:"shirt", audience:"Men", price:399, mrp:699, sizes:["S","M","L","XL","XXL"], badge:"Bestseller"},
+  {id:"SH02", name:"Checked Casual Shirt", cat:"shirt", audience:"Men", price:349, mrp:599, sizes:["S","M","L","XL","XXL"], badge:"New"},
+  {id:"SH03", name:"Linen Blend Shirt", cat:"shirt", audience:"Men", price:449, mrp:749, sizes:["M","L","XL"], badge:"Limited Weave"},
+  {id:"SH04", name:"Boys Printed Shirt", cat:"shirt", audience:"Boys", price:279, mrp:449, sizes:["8-9Y","10-11Y","12-13Y"], badge:"New"},
+  {id:"TS01", name:"Round Neck Cotton Tee", cat:"tshirt", audience:"Men", price:199, mrp:349, sizes:["S","M","L","XL","XXL"], badge:"Bestseller"},
+  {id:"TS02", name:"Classic Polo T-Shirt", cat:"tshirt", audience:"Men", price:299, mrp:499, sizes:["S","M","L","XL"], badge:""},
+  {id:"TS03", name:"Printed Graphic Tee", cat:"tshirt", audience:"Boys", price:249, mrp:399, sizes:["8-9Y","10-11Y","12-13Y","S","M"], badge:"Limited Weave"},
+  {id:"TR01", name:"Formal Slim Fit Trouser", cat:"trouser", audience:"Men", price:499, mrp:849, sizes:["30","32","34","36","38"], badge:""},
+  {id:"TR02", name:"Cotton Chino Trouser", cat:"trouser", audience:"Men", price:549, mrp:899, sizes:["30","32","34","36"], badge:"New"},
+  {id:"PT01", name:"Multi-Pocket Cargo Pant", cat:"pant", audience:"Men", price:599, mrp:949, sizes:["30","32","34","36","38"], badge:"Bestseller"},
+  {id:"PT02", name:"Boys Track Pant", cat:"pant", audience:"Boys", price:299, mrp:499, sizes:["24","26","28","30"], badge:""},
+  {id:"SH-S1", name:"Sports Running Shoes", cat:"shoe", audience:"Men & Boys", price:699, mrp:1099, sizes:["6","7","8","9","10"], badge:"Bestseller"},
+  {id:"SH-S2", name:"Everyday Casual Sneakers", cat:"shoe", audience:"Men & Boys", price:649, mrp:999, sizes:["6","7","8","9","10"], badge:"New"}
+];
+
+/* ---------------- Render categories ---------------- */
+const catGrid = document.getElementById("catGrid");
+CATEGORIES.forEach(c=>{
+  const el = document.createElement("div");
+  el.className = "cat-card";
+  el.innerHTML = `
+    <div class="cat-swatch" style="background:var(--${c.tint}); color:${c.color};">${ICONS[c.key]}</div>
+    <h3>${c.name}</h3>
+    <p>${c.tag}</p>`;
+  el.addEventListener("click", ()=> setFilter(c.key));
+  catGrid.appendChild(el);
+});
+
+/* ---------------- Filter bar ---------------- */
+const filterBar = document.getElementById("filterBar");
+let activeFilter = "all";
+function buildFilters(){
+  const options = [{key:"all", name:"All"}, ...CATEGORIES.map(c=>({key:c.key,name:c.name}))];
+  filterBar.innerHTML = "";
+  options.forEach(o=>{
+    const btn = document.createElement("button");
+    btn.className = "chip" + (o.key===activeFilter ? " active":"");
+    btn.textContent = o.name;
+    btn.addEventListener("click", ()=> setFilter(o.key));
+    filterBar.appendChild(btn);
+  });
+}
+function setFilter(key){
+  activeFilter = key;
+  buildFilters();
+  renderProducts();
+  document.getElementById("shop").scrollIntoView({behavior:"smooth", block:"start"});
+}
+buildFilters();
+
+/* ---------------- Render products ---------------- */
+const prodGrid = document.getElementById("prodGrid");
+function renderProducts(){
+  const list = activeFilter==="all" ? PRODUCTS : PRODUCTS.filter(p=>p.cat===activeFilter);
+  prodGrid.innerHTML = "";
+  list.forEach(p=>{
+    const cat = CATEGORIES.find(c=>c.key===p.cat);
+    const off = Math.round(((p.mrp-p.price)/p.mrp)*100);
+    const card = document.createElement("div");
+    card.className = "prod-card";
+    card.innerHTML = `
+      <div class="prod-media" style="background:var(--${cat.tint}); color:${cat.color};">
+        ${p.badge ? `<span class="prod-badge">${p.badge}</span>`:""}
+        <span class="prod-audience">${p.audience}</span>
+        ${ICONS[p.cat]}
+        <div class="prod-hole-l"></div><div class="prod-hole-r"></div>
+      </div>
+      <div class="prod-body">
+        <div class="prod-cat">${cat.name} · ${p.id}</div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-price-row">
+          <span class="prod-price">₹${p.price}</span>
+          <span class="prod-mrp">₹${p.mrp}</span>
+          <span class="prod-off">${off}% off</span>
+        </div>
+        <div class="prod-size">
+          <select aria-label="Select size for ${p.name}">
+            ${p.sizes.map(s=>`<option value="${s}">Size: ${s}</option>`).join("")}
+          </select>
+        </div>
+        <button class="add-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          Add to Cart
+        </button>
+      </div>`;
+    const select = card.querySelector("select");
+    card.querySelector(".add-btn").addEventListener("click", ()=>{
+      addToCart(p, select.value);
+    });
+    prodGrid.appendChild(card);
+  });
+}
+renderProducts();
+
+/* ---------------- Cart logic ---------------- */
+let cart = [];
+try{
+  const saved = localStorage.getItem("mathandb_cart");
+  if(saved) cart = JSON.parse(saved);
+}catch(e){ cart = []; }
+
+function saveCart(){
+  try{ localStorage.setItem("mathandb_cart", JSON.stringify(cart)); }catch(e){}
+}
+
+function addToCart(product, size){
+  const existing = cart.find(i=>i.id===product.id && i.size===size);
+  if(existing){
+    existing.qty += 1;
+  }else{
+    cart.push({id:product.id, name:product.name, cat:product.cat, price:product.price, size:size, qty:1});
+  }
+  saveCart();
+  renderCart();
+  showToast(`Added: ${product.name} (${size})`);
+  openDrawer();
+}
+
+function changeQty(idx, delta){
+  cart[idx].qty += delta;
+  if(cart[idx].qty <= 0) cart.splice(idx,1);
+  saveCart();
+  renderCart();
+}
+
+function removeItem(idx){
+  cart.splice(idx,1);
+  saveCart();
+  renderCart();
+}
+
+function cartTotal(){
+  return cart.reduce((sum,i)=> sum + i.price*i.qty, 0);
+}
+
+function renderCart(){
+  const itemsEl = document.getElementById("drawerItems");
+  const footEl = document.getElementById("drawerFoot");
+  const countEl = document.getElementById("cartCount");
+  const totalCount = cart.reduce((s,i)=>s+i.qty,0);
+  countEl.textContent = totalCount;
+
+  if(cart.length===0){
+    itemsEl.innerHTML = `<div class="drawer-empty">Your cart is empty.<br>Add a shirt, tee, or pair of shoes to get started.</div>`;
+    footEl.style.display = "none";
+    return;
+  }
+  footEl.style.display = "block";
+  itemsEl.innerHTML = "";
+  cart.forEach((item, idx)=>{
+    const row = document.createElement("div");
+    row.className = "cart-item";
+    row.innerHTML = `
+      <div class="cart-item-media" style="color:var(--denim);">${ICONS[item.cat]}</div>
+      <div class="cart-item-info">
+        <b>${item.name}</b>
+        <div class="cart-item-meta">Size ${item.size} · ₹${item.price} each</div>
+        <div class="cart-item-row">
+          <div class="qty-box">
+            <button aria-label="Decrease quantity" data-act="minus">−</button>
+            <span>${item.qty}</span>
+            <button aria-label="Increase quantity" data-act="plus">+</button>
+          </div>
+          <span class="cart-item-price">₹${item.price*item.qty}</span>
+        </div>
+        <button class="remove-btn" data-act="remove">Remove</button>
+      </div>`;
+    row.querySelector('[data-act="minus"]').addEventListener("click", ()=>changeQty(idx,-1));
+    row.querySelector('[data-act="plus"]').addEventListener("click", ()=>changeQty(idx,1));
+    row.querySelector('[data-act="remove"]').addEventListener("click", ()=>removeItem(idx));
+    itemsEl.appendChild(row);
+  });
+  document.getElementById("drawerTotal").textContent = `₹${cartTotal()}`;
+}
+renderCart();
+
+/* ---------------- Drawer open/close ---------------- */
+const drawer = document.getElementById("drawer");
+const overlay = document.getElementById("overlay");
+function openDrawer(){ drawer.classList.add("open"); overlay.classList.add("open"); }
+function closeDrawer(){ drawer.classList.remove("open"); overlay.classList.remove("open"); }
+document.getElementById("cartBtn").addEventListener("click", openDrawer);
+document.getElementById("drawerClose").addEventListener("click", closeDrawer);
+overlay.addEventListener("click", closeDrawer);
+
+/* ---------------- Checkout via WhatsApp ---------------- */
+document.getElementById("checkoutBtn").addEventListener("click", ()=>{
+  if(cart.length===0) return;
+  let msg = "Hi Mathan & DB, I'd like to order:%0A%0A";
+  cart.forEach(i=>{
+    msg += `• ${i.name} (Size ${i.size}) x${i.qty} — ₹${i.price*i.qty}%0A`;
+  });
+  msg += `%0ATotal: ₹${cartTotal()}%0A%0APlease confirm availability and delivery to my address.`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+});
+
+/* ---------------- Toast ---------------- */
+let toastTimer;
+function showToast(text){
+  const toast = document.getElementById("toast");
+  document.getElementById("toastText").textContent = text;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> toast.classList.remove("show"), 2200);
+}
+
+/* ---------------- Mobile nav ---------------- */
+const navLinks = document.getElementById("navLinks");
+document.getElementById("menuToggle").addEventListener("click", ()=>{
+  navLinks.classList.toggle("open");
+});
+navLinks.querySelectorAll("a").forEach(a=> a.addEventListener("click", ()=> navLinks.classList.remove("open")));
+
+/* ---------------- Footer year ---------------- */
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
